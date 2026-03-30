@@ -1,16 +1,12 @@
 """
 Loss functions for UDE-Kalman-Net.
 
-Gaussian NLL (paper Eq. 22):
+Gaussian NLL:
     L_NLL(Ŷ_t, σ²_t, X_t) = ½·log(σ²_t) + (X_t − Ŷ_t)² / (2·σ²_t)
 
-Combined loss (paper Eq. 23):
+Combined loss:
     L = L_MAE + λ_nll · L_NLL + λ_phy · ‖F_drift‖²_F
 
-Numerical stability:
-    σ² is produced via exp(clamp(D_var(P⁺), -6, 3.5)) in the model, giving
-    σ² ∈ [e^{-6}, e^{3.5}] ≈ [0.002, 33.1].  We additionally clamp here to
-    guard against any residual numerical drift.
 """
 
 import math
