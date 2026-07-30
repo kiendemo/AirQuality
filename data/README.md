@@ -1,0 +1,1 @@
+This folder contains sample data of HanoiAir; the detailed dataset will be provided soon.
